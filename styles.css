@@ -146,18 +146,44 @@ footer a {
   max-width: 34ch;
 }
 
-/* Google's official badge, unmodified — the transparent border baked into the PNG is
-   the clear space their brand guidelines require, so don't crop it. */
-.play-badge {
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   align-self: flex-start;
-  /* The badge's own clear space already sits below it. */
-  margin: 0 0 28px -10px;
+  /* Google's clear space already sits below the badges. */
+  margin: 0 0 28px;
 }
 
+/* Google's official badge, unmodified — the transparent border baked into the PNG is
+   the clear space their brand guidelines require, so don't crop it. */
 .play-badge img {
   display: block;
   width: 194px;
   height: auto;
+}
+
+/* Apple's official badge, unmodified. Its SVG has no clear space, so it gets a margin;
+   the height matches the visible height of the Google badge, as both guidelines ask. */
+.app-store-badge {
+  margin-right: 12px;
+}
+
+.app-store-badge img {
+  display: block;
+  height: 50px;
+  width: auto;
+}
+
+/* Smaller badges so both fit on one row on phones. */
+@media (max-width: 400px) {
+  .play-badge img {
+    width: 170px;
+  }
+
+  .app-store-badge img {
+    height: 44px;
+  }
 }
 
 .links {
